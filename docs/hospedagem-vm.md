@@ -18,6 +18,11 @@ Desde 27/11/2026 o site `hormoneecosystem.com` (pasta `web/`, Next.js 14) roda n
 
 O navegador do ATLAS (`surf.service`, Chromium) que roda nesta VM causou travamento por falta de memória em 27/11. Ele tem um teto em `/etc/systemd/system/surf.service.d/limite-memoria.conf` (MemoryHigh 1 GB, MemoryMax 1,5 GB, OOMScoreAdjust 800, reinício automático): se passar, só ele é encerrado.
 
+## Avisos e inicialização
+
+- O deploy automático manda no WhatsApp (pelo número da Ana) ✅ quando publica e ⚠️ quando falha; se o site novo não responder após publicar, volta sozinho para a versão anterior. Número em `DEPLOY_AVISO_TELEFONE` no `~/.hormone-cron.env`.
+- `~/start-ana.sh` (no boot) faz `pm2 resurrect` e depois `pm2 restart ana-master --update-env`: o resurrect sozinho restaura variáveis antigas do dump do PM2 (em 27/11 isso fez a Ana voltar com o token da Meta vencido e parar de enviar no WhatsApp).
+
 ## DNS
 
 Desde 01/12/2026 o DNS está no **Google Cloud DNS** (zona `hormoneecosystem` no projeto `pelagic-hope-342518`). O domínio continua registrado na **GoDaddy**, com os nameservers `ns-cloud-a1..a4.googledomains.com`. A Vercel não participa mais de nada.
