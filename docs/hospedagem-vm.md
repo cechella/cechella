@@ -10,7 +10,8 @@ Desde 27/11/2026 o site `hormoneecosystem.com` (pasta `web/`, Next.js 14) roda n
 | Variáveis | `~/cechella/web/.env.production` (não versionado; permissão 600) |
 | Proxy | nginx `/etc/nginx/sites-available/hormone-web` (`hormoneecosystem.com`, `www`) → `127.0.0.1:3000` |
 | Agendamentos | crontab do `vcechella` → `~/hormone-cron.sh` (VERVE a cada minuto; relatório da Ana segunda 08:00 BRT). `CRON_SECRET` em `~/.hormone-cron.env`. Log em `~/hormone-cron.log` |
-| Deploy | `bash ~/cechella/infra/deploy-hormone-web.sh` |
+| Deploy | **Automático**: cron a cada 2 min roda `infra/auto-deploy-hormone-web.sh` (se a `main` mudou, compila em `.next-novo` e só troca se o build passar; log em `~/hormone-deploy.log`). Manual: `bash ~/cechella/infra/deploy-hormone-web.sh` |
+| Arquivos (imagens do VERVE) | `~/hormone-arquivos`, servidos pelo nginx em `/arquivos/` (`web/lib/storage.ts`, substitui o Vercel Blob) |
 | Ana (voz/WhatsApp) | PM2 `ana-master` (porta 3001), inalterado |
 
 ## Memória
@@ -29,4 +30,4 @@ HTTPS do site: Let's Encrypt via certbot na VM (`hormoneecosystem.com` e `www`),
 
 ## Variáveis que faltam
 
-A Vercel não devolve variáveis sensíveis. Ainda precisam ser colocadas em `web/.env.production`: `INSTAGRAM_ACCESS_TOKEN` (VERVE), `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME` (vídeos), `MAILERSEND_API_KEY`, `RESEND_API_KEY` (e-mail), `BLOB_READ_WRITE_TOKEN` (imagens do VERVE, Vercel Blob), `ATLAS_WEBHOOK_SECRET`, `MERCADOPAGO_TOKEN`/`MP_ACCESS_TOKEN` (hoje o código usa um token embutido). Depois de editar: `pm2 restart hormone-web --update-env` (para `NEXT_PUBLIC_*`, refazer o build).
+A Vercel não devolve variáveis sensíveis. Ainda precisam ser colocadas em `web/.env.production`: `INSTAGRAM_ACCESS_TOKEN` (VERVE), `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME` (vídeos), `MAILERSEND_API_KEY`, `RESEND_API_KEY` (e-mail), `ATLAS_WEBHOOK_SECRET`, `MERCADOPAGO_TOKEN`/`MP_ACCESS_TOKEN` (hoje o código usa um token embutido). Depois de editar: `pm2 restart hormone-web --update-env` (para `NEXT_PUBLIC_*`, refazer o build).

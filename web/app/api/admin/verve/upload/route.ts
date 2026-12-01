@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { requireAdmin } from '@/lib/verve/admin-auth'
-import { put } from '@vercel/blob'
+import { put } from '@/lib/storage'
 
 // POST /api/admin/verve/upload
 // multipart/form-data: files[] (imagens do carrossel)

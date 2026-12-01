@@ -1,6 +1,6 @@
 import { generatePhotoForPost } from './generate-photo'
 import { composeSlide } from './compose-slide'
-import { put } from '@vercel/blob'
+import { put } from '../storage'
 import sharp from 'sharp'
 import { FAIXA_PADRAO, type Faixa } from './persona'
 import { fotoConferida, leitorClaude, type Leitor, type QaEntrada } from './foto-qa'

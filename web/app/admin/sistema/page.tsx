@@ -308,7 +308,7 @@ export default function SistemaPage() {
                 {deployAuto && (
                   <div className="flex items-start gap-2 bg-amber-500/8 border border-amber-500/20 rounded-lg p-2.5 text-[10px] text-amber-400">
                     <AlertTriangle className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
-                    Configure <code className="font-mono bg-amber-500/10 px-1 rounded">VERCEL_DEPLOY_WEBHOOK_URL</code> nas variáveis de ambiente para ativar o deploy automático.
+                    O servidor publica a main automaticamente em até 2 minutos após o commit.
                   </div>
                 )}
               </div>
