@@ -9,6 +9,7 @@ cd web
 npm ci --no-audit --no-fund
 rm -rf .next-novo
 NODE_OPTIONS=--max-old-space-size=3072 NEXT_DIST_DIR=.next-novo npx next build
+git rev-parse HEAD > .next-novo/BUILD_COMMIT
 rm -rf .next-antigo && mv .next .next-antigo && mv .next-novo .next
 pm2 restart hormone-web --update-env
 echo "✅ hormone-web atualizado: $(git log --oneline -1)"

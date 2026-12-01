@@ -26,15 +26,20 @@ falhou() {
 
 cd ~/cechella || exit 1
 git fetch -q origin main || exit 0
-[ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] && exit 0
+ALVO=$(git rev-parse origin/main)
+# Compara com o commit do build no ar (o deploy-ana.sh também puxa a main, então HEAD não basta).
+[ "$(cat web/.next/BUILD_COMMIT 2>/dev/null)" = "$ALVO" ] && exit 0
 COMMIT=$(git log --oneline -1 origin/main | cut -c1-70)
 echo "$(date -Is) deploy $(git rev-parse --short origin/main)" >> "$LOG"
 git checkout -q -- web/tsconfig.json 2>/dev/null || true
-git merge -q --ff-only origin/main >> "$LOG" 2>&1 || falhou "não consegui atualizar o código (alterações locais na VM?)"
+if [ "$(git rev-parse HEAD)" != "$ALVO" ]; then
+  git merge -q --ff-only origin/main >> "$LOG" 2>&1 || falhou "não consegui atualizar o código (alterações locais na VM?)"
+fi
 cd web
 npm ci --no-audit --no-fund >> "$LOG" 2>&1 || falhou "falha ao instalar dependências (npm ci)"
 rm -rf .next-novo
 if NODE_OPTIONS=--max-old-space-size=3072 NEXT_DIST_DIR=.next-novo npx next build >> "$LOG" 2>&1; then
+  echo "$ALVO" > .next-novo/BUILD_COMMIT
   rm -rf .next-antigo && mv .next .next-antigo && mv .next-novo .next
   pm2 restart hormone-web --update-env >> "$LOG" 2>&1
   sleep 8
