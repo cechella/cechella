@@ -29,10 +29,10 @@ interface Service {
 
 const SERVICES: Service[] = [
   {
-    id: 'vercel', name: 'Vercel', icon: '▲', color: '#ffffff',
+    id: 'gcp-vm', name: 'Google Cloud — VM hormone-agent', icon: '☁', color: '#4285f4',
     status: 'online', alertLevel: null,
-    description: 'Hospedagem do app Next.js. Deploy contínuo via GitHub.',
-    cost: '$20/mês', balance: 'Pro Plan', renewal: '15/09/2026', renewalDays: 39, link: 'https://vercel.com',
+    description: 'Hospeda o site Next.js, a Ana e o N8N (e2-standard-2, 8 GB). Deploy automático da main a cada 2 min. DNS no Google Cloud DNS.',
+    cost: '~$49/mês', balance: 'Pay as you go', renewal: '—', renewalDays: 999, link: 'https://console.cloud.google.com/compute/instances?project=pelagic-hope-342518',
   },
   {
     id: 'supabase', name: 'Supabase', icon: '⚡', color: '#3ecf8e',

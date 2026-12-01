@@ -122,67 +122,6 @@ function transformAdminToMedical(source: string, pageName: string): string {
 }
 
 // ─── Vercel API: create production deployment directly (works on Hobby) ───────
-async function vercelCreateProductionDeployment(
-  commitSha: string,
-  vercelToken: string,
-  webhookUrl: string,
-): Promise<{ triggered: boolean; message: string }> {
-  const headers = {
-    'Authorization': `Bearer ${vercelToken}`,
-    'Content-Type': 'application/json',
-  }
-
-  // Extract project ID from webhook URL
-  const match = webhookUrl.match(/\/deploy\/(prj_[^/]+)/)
-  const projectId = match?.[1]
-  if (!projectId) {
-    return { triggered: false, message: 'Não foi possível extrair project ID do webhook URL' }
-  }
-
-  // Get project details (name + git repo ID)
-  const projResp = await fetch(`https://api.vercel.com/v9/projects/${projectId}`, { headers })
-  if (!projResp.ok) {
-    return { triggered: false, message: `Erro ao buscar projeto: ${projResp.status}` }
-  }
-  const projData = await projResp.json() as {
-    name?: string
-    link?: { repoId?: number; type?: string }
-  }
-
-  const projectName = projData.name
-  const repoId = projData.link?.repoId
-
-  if (!projectName || !repoId) {
-    return { triggered: false, message: 'Não foi possível obter nome/repoId do projeto Vercel' }
-  }
-
-  // Create deployment directly targeting production with the commit SHA
-  const deployResp = await fetch('https://api.vercel.com/v13/deployments', {
-    method: 'POST',
-    headers,
-    body: JSON.stringify({
-      name: projectName,
-      target: 'production',
-      gitSource: {
-        type: 'github',
-        repoId: String(repoId),
-        ref: PRODUCTION_BRANCH,
-        sha: commitSha,
-      },
-    }),
-  })
-
-  const deployData = await deployResp.json() as { id?: string; url?: string; error?: { message: string }; message?: string }
-
-  if (deployResp.ok && deployData.id) {
-    return { triggered: true, message: `🚀 Deploy de produção iniciado! ID: ${deployData.id} — hormoneecosystem.com será atualizado em ~1 min` }
-  }
-
-  return {
-    triggered: false,
-    message: `Erro ao criar deploy: ${deployData.error?.message ?? deployData.message ?? deployResp.status}`,
-  }
-}
 
 // ─── POST /api/admin/sync-pages ───────────────────────────────────────────────
 export async function POST(req: NextRequest) {
@@ -242,18 +181,8 @@ export async function POST(req: NextRequest) {
     let deployResult: { triggered: boolean; message: string } | null = null
 
     if (deploy) {
-      const vercelToken = process.env.VERCEL_TOKEN
-      const webhookUrl = process.env.VERCEL_DEPLOY_WEBHOOK_URL
-
-      if (vercelToken && webhookUrl && lastCommitSha) {
-        deployResult = await vercelCreateProductionDeployment(lastCommitSha, vercelToken, webhookUrl)
-      } else if (!vercelToken) {
-        deployResult = { triggered: false, message: 'Configure VERCEL_TOKEN nas variáveis de ambiente' }
-      } else if (!webhookUrl) {
-        deployResult = { triggered: false, message: 'Configure VERCEL_DEPLOY_WEBHOOK_URL nas variáveis de ambiente' }
-      } else {
-        deployResult = { triggered: false, message: 'Commit SHA não disponível para deploy' }
-      }
+      // O site roda na VM: um verificador publica a main sozinho em até ~2 min (infra/auto-deploy-hormone-web.sh).
+      deployResult = { triggered: true, message: 'Commit na main — o servidor publica automaticamente em até 2 minutos' }
     }
 
     return NextResponse.json({ results, gitResult, deployResult })
