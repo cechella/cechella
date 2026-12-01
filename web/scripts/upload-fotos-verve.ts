@@ -1,9 +1,9 @@
 #!/usr/bin/env npx tsx
-// Uso: BLOB_READ_WRITE_TOKEN=xxx npx tsx scripts/upload-fotos-verve.ts /caminho/para/fotos/*.webp
+// Uso (na VM): npx tsx scripts/upload-fotos-verve.ts /caminho/para/fotos/*.webp
 //
-// Cole as URLs retornadas como VERVE_PHOTO_1..6 no Vercel Dashboard → Settings → Environment Variables
+// Cole as URLs retornadas como VERVE_PHOTO_1..6 em web/.env.production
 
-import { put } from '@vercel/blob'
+import { put } from '../lib/storage'
 import fs from 'fs'
 import path from 'path'
 

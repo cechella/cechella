@@ -9,6 +9,7 @@ cd ~/cechella || exit 1
 git fetch -q origin main || exit 0
 [ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] && exit 0
 echo "$(date -Is) deploy $(git rev-parse --short origin/main)" >> "$LOG"
+git checkout -q -- web/tsconfig.json 2>/dev/null || true
 if ! git merge -q --ff-only origin/main >> "$LOG" 2>&1; then
   echo "$(date -Is) ERRO: merge falhou (alterações locais?)" >> "$LOG"; exit 1
 fi
