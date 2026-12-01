@@ -19,7 +19,13 @@ O navegador do ATLAS (`surf.service`, Chromium) que roda nesta VM causou travame
 
 ## DNS
 
-O domínio é registrado na **GoDaddy**, mas os nameservers são da **Vercel** (`ns1/ns2.vercel-dns.com`); todos os registros (ana-master, n8n, atlas-*, MailerSend, DMARC, OpenAI) estão no DNS da Vercel. Para sair de vez: recriar todos os registros no DNS da GoDaddy (com `@` e `www` → `35.255.229.131`) e só depois trocar os nameservers.
+Desde 01/12/2026 o DNS está no **Google Cloud DNS** (zona `hormoneecosystem` no projeto `pelagic-hope-342518`). O domínio continua registrado na **GoDaddy**, com os nameservers `ns-cloud-a1..a4.googledomains.com`. A Vercel não participa mais de nada.
+
+Registros: `@` A e `www` CNAME → VM `35.255.229.131`; `ana-master`, `n8n` → `35.255.229.131`; `atlas-api`, `atlas-voice`, `atlas-whatsapp` → `34.63.56.206`; MailerSend (`email`, `mta`, `mlsend2._domainkey`, MX `inbound`, SPF), `_dmarc`, verificação OpenAI (`openai-business-profile.atlasone`) e CAA (`letsencrypt.org`, `pki.goog`, `sectigo.com`).
+
+Editar: `gcloud dns record-sets list --zone=hormoneecosystem` / `record-sets update|create`.
+
+HTTPS do site: Let's Encrypt via certbot na VM (`hormoneecosystem.com` e `www`), renovação automática.
 
 ## Variáveis que faltam
 
