@@ -74,7 +74,7 @@ const agents: AgentCard[] = [
   {
     icon: '🧑‍💼',
     name: 'André',
-    role: 'Agente Pós-Vendas — gpt-live-1 · Voz Tempo',
+    role: 'Agente Pós-Vendas — gpt-live-1.1 · Voz Tempo',
     status: 'online',
     color: '#f59e0b',
     description: 'Liga para novos pacientes após o fechamento. Coleta dados cadastrais (CPF, e-mail, nascimento), solicita exames, agenda o implante e acompanha insumos até o dia do procedimento.',
@@ -83,7 +83,7 @@ const agents: AgentCard[] = [
       { label: 'Onboardings', value: '—', color: '#22c55e' },
       { label: 'Agendados', value: '—' },
     ],
-    tools: ['gpt-live-1', 'Twilio', 'Supabase', 'Z-API'],
+    tools: ['gpt-live-1.1', 'Twilio', 'Supabase', 'Z-API'],
     links: [
       { label: 'Pós-Vendas', href: '/admin/pos-vendas' },
       { label: 'Prompt André', href: '/admin/ana-master' },
