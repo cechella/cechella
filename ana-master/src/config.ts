@@ -7,10 +7,10 @@ export const REALTIME_DEFAULTS = {
   model: (process.env.REALTIME_MODEL ?? 'gpt-realtime-2.1') as string,
 }
 
-// New Live stack (gpt-live-1 + bossa) — experimental
+// Live stack (gpt-live-1.1 + bossa). gpt-live-1 desliga em 01/06/2027.
 export const LIVE_DEFAULTS = {
   voice: (process.env.LIVE_VOICE ?? 'bossa') as string,
-  model: (process.env.LIVE_MODEL ?? 'gpt-live-1') as string,
+  model: (process.env.LIVE_MODEL ?? 'gpt-live-1.1') as string,
 }
 
 // Feature flag: 'realtime' (default/stable) | 'live' (experimental)

@@ -1,5 +1,5 @@
 // GPT-Live-1 session handler for ANA MASTER
-// Stack: gpt-live-1 + bossa + PCMU 8kHz passthrough (no audio conversion)
+// Stack: gpt-live-1.1 + bossa + PCMU 8kHz passthrough (no audio conversion)
 // Runs in parallel with realtime.ts (gpt-realtime-2.1 + marin) — feature flag selects which.
 
 import WebSocket from 'ws'
@@ -1078,7 +1078,7 @@ export async function createAnaLiveSession(twilioWs: any, opts: { contexto?: str
   const profileName = resolvedProfile || 'gold'
   const [dbConfig, instructions] = await Promise.all([getVoiceConfig(profileName), loadGoldenPrompt(profileName)])
   const voice  = dbConfig?.voice  ?? 'bossa'
-  const model  = dbConfig?.model  ?? 'gpt-live-1'
+  const model  = dbConfig?.model  ?? 'gpt-live-1.1'
 
   console.log('[ANA LIVE] session starting — voice:', voice, 'model:', model, 'prompt_len:', instructions.length)
 

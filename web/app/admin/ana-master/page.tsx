@@ -2973,9 +2973,9 @@ function RealtimeConfigTab() {
           <span style={{ color: '#F0B429', fontWeight: 700, fontSize: 14 }}>Gold Config — ANA MASTER</span>
           <span style={{ marginLeft: 'auto', fontSize: 10, color: '#64748B' }}>Salvo no Supabase · lido em cada chamada</span>
         </div>
-        {sel('voice_stack', [{ id: 'realtime', label: 'Realtime Legacy · gpt-realtime-2.1', badge: 'Estável' }, { id: 'live', label: 'Live · gpt-live-1', badge: 'Experimental' }], 'Stack de Voz')}
+        {sel('voice_stack', [{ id: 'realtime', label: 'Realtime Legacy · gpt-realtime-2.1', badge: 'Estável' }, { id: 'live', label: 'Live · gpt-live-1.1', badge: 'Atual' }], 'Stack de Voz')}
         {sel('voice', VOICE_OPTIONS, 'Voz')}
-        {sel('model', config.voice_stack === 'live' ? [{ id: 'gpt-live-1', label: 'gpt-live-1', badge: 'Novo' }] : MODEL_OPTIONS, 'Modelo')}
+        {sel('model', config.voice_stack === 'live' ? [{ id: 'gpt-live-1.1', label: 'gpt-live-1.1', badge: 'Atual' }, { id: 'gpt-live-1', label: 'gpt-live-1', badge: 'Desliga 01/06/2027' }] : MODEL_OPTIONS, 'Modelo')}
         <div style={{ display: 'flex', gap: 14, marginTop: 6, flexWrap: 'wrap' }}>
           {sel('noise_reduction', [{ id: 'far_field', label: 'Far Field' }, { id: 'near_field', label: 'Near Field' }, { id: 'off', label: 'Off' }], 'Noise Reduction')}
           {sel('reasoning_effort', [{ id: 'low', label: 'Low' }, { id: 'medium', label: 'Medium' }, { id: 'high', label: 'High' }], 'Reasoning Effort')}
